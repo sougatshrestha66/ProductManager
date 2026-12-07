@@ -1,10 +1,7 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public static void main(String[] args) throws DuplicateProductException {
-
-    ProductStorage ps = new JdbcProductStorage();
-    ProductMenu pm = new ProductMenu(ps);
-    pm.runMenu();
-
-
+public class Main {
+    public static void main(String[] args) {
+        ProductStorage ps = new JdbcProductStorage();
+        ProductMenu pm = new ProductMenu(ps);
+        pm.runMenu();
+    }
 }
