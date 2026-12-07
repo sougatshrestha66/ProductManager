@@ -27,7 +27,7 @@ public class Product {
 
     public void setName(String name) {
         if (name == null || name.isEmpty()){
-            throw new IllegalArgumentException("Please enter a valid product name");
+            throw new IllegalArgumentException("Name cannot be empty");
         }
         this.name = name;
     }

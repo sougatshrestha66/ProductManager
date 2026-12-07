@@ -1,5 +1,4 @@
 import java.io.*;
-import java.util.HashMap;
 import java.util.List;
 
 public class FileProductStorage implements ProductStorage {
@@ -76,7 +75,7 @@ public class FileProductStorage implements ProductStorage {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath, false))) {
             for (Product product : getAllProducts()) {
-                bw.write(product.toString());
+                bw.write(product.getId() + "," + product.getName() + "," + product.getPrice() + "," + product.getQuantity());
                 bw.newLine();
             }
         } catch (IOException e) {
