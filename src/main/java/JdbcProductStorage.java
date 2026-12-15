@@ -1,3 +1,5 @@
+
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.sql.*;
@@ -36,7 +38,7 @@ public class JdbcProductStorage implements ProductStorage {
             preparedStatement.setInt(4, product.getQuantity());
             preparedStatement.executeUpdate();
         } catch (SQLIntegrityConstraintViolationException e) {
-            throw new DuplicateProductException("Product already exists");
+            throw new DuplicateProductException("main.java.Product already exists");
         } catch (SQLException e) {
             System.out.println("Error saving to database");
             e.printStackTrace();
@@ -56,7 +58,7 @@ public class JdbcProductStorage implements ProductStorage {
             preparedStatement.setInt(4, updatedProduct.getId());
             int rowAffected = preparedStatement.executeUpdate();
             if (rowAffected == 0) {
-                throw new ProductNotFoundException("Product not found");
+                throw new ProductNotFoundException("main.java.Product not found");
             }
         } catch (SQLException e) {
             System.out.println("Error updating database");
@@ -74,7 +76,7 @@ public class JdbcProductStorage implements ProductStorage {
             preparedStatement.setInt(1,id);
             int rowAffected = preparedStatement.executeUpdate();
             if (rowAffected == 0) {
-                throw new ProductNotFoundException("Product not found");
+                throw new ProductNotFoundException("main.java.Product not found");
             }
 
         } catch (SQLException e) {
@@ -140,7 +142,7 @@ public class JdbcProductStorage implements ProductStorage {
             System.out.println("Error reading from database");
             e.printStackTrace();
         }
-        throw new ProductNotFoundException("Product not found");
+        throw new ProductNotFoundException("main.java.Product not found");
     }
 
     private Product maprow(ResultSet resultSet) throws SQLException {

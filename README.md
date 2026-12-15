@@ -1,4 +1,4 @@
-# Product Manager
+# main.java.Product Manager
 
 A console Java app to manage products, stored in MySQL using JDBC.
 
@@ -6,7 +6,7 @@ A console Java app to manage products, stored in MySQL using JDBC.
 - Show all products
 - Search products by name or id
 - Add, update and delete products
-- Switch storage (MySQL, file or in-memory) through the ProductStorage interface
+- Switch storage (MySQL, file or in-memory) through the main.java.ProductStorage interface
 
 ## Setup
 1. In MySQL, use a database called `shop` with a `products` table
@@ -17,7 +17,7 @@ A console Java app to manage products, stored in MySQL using JDBC.
    db.username=your_username
    db.password=your_password
 
-3. Add the MySQL Connector/J library and run `Main.java`.
+3. Add the MySQL Connector/J library and run `main.java.Main`.
 
 ## Built with
 Java, JDBC, MySQL
