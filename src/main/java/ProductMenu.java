@@ -15,9 +15,9 @@ public class ProductMenu {
         System.out.println("-------Menu--------");
         System.out.println("1.Show All Products");
         System.out.println("2. Search Products");
-        System.out.println("3. Add main.java.Product");
-        System.out.println("4. Update main.java.Product");
-        System.out.println("5. Delete main.java.Product");
+        System.out.println("3. Add Product");
+        System.out.println("4. Update Product");
+        System.out.println("5. Delete Product");
         System.out.println("6.Exit");
     }
 
@@ -105,10 +105,9 @@ public class ProductMenu {
         if (allProducts.isEmpty()) {
             System.out.println("There are no products in the system");
         } else {
-            for (Product product : allProducts) {
-                System.out.println(product);
-            }
-            System.out.println("Total: " + allProducts.size());
+                allProducts.sort(Comparator.comparing(Product::getName));
+                allProducts.forEach(System.out::println);
+                System.out.println("Total: " + allProducts.size());
         }
     }
 
@@ -142,7 +141,7 @@ public class ProductMenu {
         try {
             Product product = new Product(id, name, price, quantity);
             productStorage.addProduct(product);
-            System.out.println("main.java.Product added successfully");
+            System.out.println("Product added successfully");
         } catch (DuplicateProductException e) {
             System.out.println(e.getMessage());
         } catch (IllegalArgumentException e) {
@@ -159,7 +158,7 @@ public class ProductMenu {
             double price = readDouble("Enter product price:");
             int quantity = readInt("Enter product quantity:");
             productStorage.updateProduct(new Product(id, name, price, quantity));
-            System.out.println("main.java.Product updated successfully");
+            System.out.println("Product updated successfully");
         } catch (IllegalArgumentException | ProductNotFoundException e) {
 
             System.out.println(e.getMessage());
@@ -170,7 +169,7 @@ public class ProductMenu {
         try {
             int id = readInt("Enter product id you want to delete:");
             productStorage.deleteProduct(id);
-            System.out.println("main.java.Product deleted successfully: " + id);
+            System.out.println("Product deleted successfully: " + id);
         } catch (ProductNotFoundException e) {
             System.out.println(e.getMessage());
         }

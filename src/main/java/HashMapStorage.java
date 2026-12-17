@@ -31,10 +31,10 @@ public class HashMapStorage implements ProductStorage {
     @Override
     public void addProduct(Product product) throws DuplicateProductException {
         if (product == null) {
-            throw new IllegalArgumentException("main.java.Product cannot be null");
+            throw new IllegalArgumentException("Product cannot be null");
         }
         if (products.containsKey(product.getId())) {
-            throw new DuplicateProductException("main.java.Product already exists");
+            throw new DuplicateProductException("Product already exists");
         }
         products.put(product.getId(), product);
     }
@@ -43,7 +43,7 @@ public class HashMapStorage implements ProductStorage {
     public Product getProduct(int id) throws ProductNotFoundException {
       Product product = products.get(id);
       if (product == null) {
-          throw new ProductNotFoundException("main.java.Product not found");
+          throw new ProductNotFoundException("Product not found");
       }
       return product;
     }
@@ -51,10 +51,10 @@ public class HashMapStorage implements ProductStorage {
     @Override
     public void updateProduct(Product updatedProduct) throws ProductNotFoundException {
         if (updatedProduct == null) {
-            throw new IllegalArgumentException("main.java.Product cannot be null");
+            throw new IllegalArgumentException("Product cannot be null");
         }
         if (!products.containsKey(updatedProduct.getId())) {
-            throw new ProductNotFoundException("main.java.Product not found");
+            throw new ProductNotFoundException("Product not found");
         }
         products.put(updatedProduct.getId(), updatedProduct);
     }
@@ -62,7 +62,7 @@ public class HashMapStorage implements ProductStorage {
     @Override
     public void deleteProduct(int id) throws ProductNotFoundException {
         if (products.remove(id) == null) {
-            throw new ProductNotFoundException("main.java.Product not found: " + id);
+            throw new ProductNotFoundException("Product not found: " + id);
         }
     }
 }
